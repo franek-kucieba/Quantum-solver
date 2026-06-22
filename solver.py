@@ -1,6 +1,7 @@
 import numpy as np
 from scipy.linalg import eigh
 import matplotlib.pyplot as plt
+from scipy.special import sph_harm_y
 
 N = 1000
 r_max = 20
@@ -23,3 +24,28 @@ H = np.diag(diag) + np.diag(offdiag,1) + np.diag(offdiag,-1)
 E, psi = eigh(H)
 
 print(E[:5])
+
+
+psi1 = psi[:,0]
+
+
+plt.plot(r, psi1)
+plt.xlabel("r")
+plt.ylabel("u(r)")
+plt.grid()
+plt.show()
+
+theta = np.linspace(0,np.pi,100)
+phi = np.linspace(0,2*np.pi,100)
+
+theta, phi = np.meshgrid(theta,phi)
+Y = sph_harm_y(0,1,phi,theta)
+R = np.abs(Y)
+x = R*np.sin(theta)*np.cos(phi)
+y = R*np.sin(theta)*np.sin(phi)
+z = R*np.cos(theta)
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+
+ax.plot_surface(x,y,z)
+plt.show()
